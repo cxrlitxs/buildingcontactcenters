@@ -8,6 +8,7 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#161c1a" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#f3f2ec" media="(prefers-color-scheme: light)">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="icon" href="/assets/favicon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -39,6 +40,7 @@
 }
 </style>
 <style>
+  .mark[data-mark="voice"] { --mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 3.5H17A4 4 0 0 1 21 7.5V14A4 4 0 0 1 17 18H7.5L3 21V7.5A4 4 0 0 1 7 3.5Z' fill='none' stroke='black' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M8 9.2V12.3M12 7.6V13.9M16 9.2V12.3' stroke='black' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E"); }
   .nav--plain .nav__bar { justify-content: space-between; }
   .lang-switch { display: inline-flex; gap: 2px; padding: 2px; border: 1px solid var(--line); border-radius: 999px; }
   .lang-switch button { min-width: 44px; height: 40px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); font: 500 var(--t-label)/1 var(--font-mono); cursor: pointer; }
@@ -51,7 +53,7 @@
 <header class="nav nav--plain">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#main" data-i18n="ui.skip">Skip to content</a>
-    <a class="nav__logo" href="/"><span class="mark" data-mark="stack" aria-hidden="true"></span>Building Contact Centers</a>
+    <a class="nav__logo" href="/"><span class="mark" data-mark="voice" aria-hidden="true"></span>Building Contact Centers</a>
     <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria-label="ui.langLabel">
       <button type="button" data-lang-btn="en" aria-pressed="true">EN</button>
       <button type="button" data-lang-btn="es" aria-pressed="false">ES</button>
