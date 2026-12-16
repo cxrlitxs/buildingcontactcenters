@@ -40,9 +40,9 @@
       cta: { projects: 'See the projects', home: 'Go to the home page' },
       hero: {
         title: 'Open-source tools for contact center teams',
-        lead: 'Tools for building and running contact centers on Genesys Cloud and Amazon Connect. By Carlos Castanedo Perea.',
+        lead: 'Tools for building and running contact centers on Genesys Cloud. By Carlos Castanedo Perea.',
       },
-      facts: { projects: 'Projects', licences: 'Licences', platforms: 'Platforms' },
+      facts: { projects: 'Projects', licences: 'Licences', platforms: 'Platform' },
       about: {
         title: 'About Carlos Castanedo Perea',
         text: "I'm a software developer specializing in contact centers. I build practical open-source tools to design, compare, migrate and operate configurations reliably.",
@@ -61,7 +61,7 @@
         ccaasManagement:
           'Open-source web app to compare, migrate and snapshot Genesys Cloud orgs, and manage users and flows.',
         contactCenterSkills:
-          'Open-source AI agent skills for Genesys Cloud (Architect flows, Data Actions, routing, flow analytics) and Amazon Connect, with evals and a with/without benchmark.',
+          'Open-source AI agent skills for Genesys Cloud (Architect flows, Data Actions, routing, flow analytics), with evals and a with/without benchmark.',
       },
       close: {
         title: 'Follow the launch on LinkedIn',
@@ -94,9 +94,9 @@
       cta: { projects: 'Ver los proyectos', home: 'Ir a la página de inicio' },
       hero: {
         title: 'Herramientas open-source para contact centers',
-        lead: 'Herramientas para construir y operar contact centers en Genesys Cloud y Amazon Connect. Por Carlos Castanedo Perea.',
+        lead: 'Herramientas para construir y operar contact centers en Genesys Cloud. Por Carlos Castanedo Perea.',
       },
-      facts: { projects: 'Proyectos', licences: 'Licencias', platforms: 'Plataformas' },
+      facts: { projects: 'Proyectos', licences: 'Licencias', platforms: 'Plataforma' },
       about: {
         title: 'Sobre Carlos Castanedo Perea',
         text: 'Soy desarrollador de software especializado en contact centers. Creo herramientas open-source prácticas para diseñar, comparar, migrar y operar configuraciones de forma fiable.',
@@ -115,7 +115,7 @@
         ccaasManagement:
           'Aplicación web open-source para comparar, migrar y hacer snapshots de organizaciones de Genesys Cloud, además de gestionar usuarios y flujos.',
         contactCenterSkills:
-          'Skills open-source para agentes de IA en Genesys Cloud (flujos de Architect, Data Actions, enrutamiento, analítica de flujos) y Amazon Connect, con evaluaciones y un benchmark con y sin skill.',
+          'Skills open-source para agentes de IA en Genesys Cloud (flujos de Architect, Data Actions, enrutamiento, analítica de flujos), con evaluaciones y un benchmark con y sin skill.',
       },
       close: {
         title: 'Sigue el lanzamiento en LinkedIn',
