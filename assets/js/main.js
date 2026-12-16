@@ -36,71 +36,42 @@
         notFoundDescription: 'The page you are looking for does not exist on Building Contact Centers.',
       },
       ui: { skip: 'Skip to content', navLabel: 'Main', langLabel: 'Language', menu: 'Menu' },
-      nav: {
-        projects: 'Projects',
-        skills: 'Skills',
-        about: 'About',
-        faq: 'Questions',
-        menuGroup: 'Open-source projects',
-        menuCcaas: 'Compare and migrate Genesys Cloud orgs',
-        menuSkills: 'Skills and evals for AI agents',
-      },
-      cta: { main: 'Email Carlos', projects: 'See the projects', home: 'Go to the home page' },
+      nav: { about: 'About', projects: 'Projects' },
+      cta: { projects: 'See the projects', home: 'Go to the home page' },
       hero: {
         title: 'Open-source tools for contact center teams',
-        lead: 'ccaas-management compares, migrates and snapshots Genesys Cloud orgs. contact-center-skills teaches AI agents to build Architect flows, Data Actions and routing.',
+        lead: 'Tools for building and running contact centers on Genesys Cloud and Amazon Connect. By Carlos Castanedo Perea.',
       },
       facts: { projects: 'Projects', licences: 'Licences', platforms: 'Platforms' },
-      projects: { comingSoon: 'Coming soon', github: 'on GitHub' },
-      ccaas: {
-        title: 'ccaas-management compares two Genesys Cloud orgs',
-        lead: 'Pick a source and a target org. It lists every queue, flow, skill and wrap-up code that differs, shows each change line by line and copies it across.',
-        windowAlt:
-          'ccaas-management comparing a PRE and a PRO org: a list of objects that differ beside the line-by-line change to the main inbound call flow',
-      },
-      skills: {
-        title: ['AI agent skills for contact centers. ', 'MIT licence.'],
-        lead: 'contact-center-skills covers Genesys Cloud and Amazon Connect, with evals and a with/without benchmark.',
-        card1Title: 'Skills for Architect flows, Data Actions and routing',
-        card1Body: 'Ask for a change and the agent loads the skill that knows that part of the platform.',
-        card2Title: 'Contact center skills, measured with evals',
-        card2Body: 'The same model passes 39% of the grading criteria without the skills and 100% with them.',
-        card2Alt:
-          'Benchmark chart: the same model passes 39% of the grading criteria without the skills and 100% with them',
-      },
-      open: {
-        title: 'Contact center tooling, in the open',
-        lead: 'Both projects come from day-to-day work designing, comparing and migrating Genesys Cloud configurations.',
-      },
       about: {
         title: 'About Carlos Castanedo Perea',
-        text: "I'm a software developer who works on contact centers. I build tools to design, compare, migrate and run Genesys Cloud configurations, and publish them as open source.",
+        text: "I'm a software developer specializing in contact centers. I build practical open-source tools to design, compare, migrate and operate configurations reliably.",
         linkedin: 'Follow Carlos on LinkedIn',
         github: 'See Carlos on GitHub',
         photoAlt: 'Portrait of Carlos Castanedo Perea',
       },
-      faq: {
-        title: 'Questions',
-        lead: 'About the launch, the licences and who is behind the projects.',
-        link: 'See contact details',
-        q1: 'When do the contact center tools go public?',
-        a1: "Both are still private. Each project gets its GitHub link the day its repository opens, announced on Carlos's LinkedIn.",
-        q2: 'Are they affiliated with Genesys or Amazon?',
-        a2: 'No. They are independent projects. Genesys Cloud and Amazon Connect are named only to say what they work with.',
-        q3: 'What do the licences allow?',
-        a3: 'ccaas-management is AGPL-3.0: run it and change it, and share your changes if you offer it as a service. contact-center-skills is MIT.',
-        q4: 'Which platforms do they cover?',
-        a4: 'ccaas-management works with Genesys Cloud. contact-center-skills covers Genesys Cloud and Amazon Connect.',
-        q5: 'How do I send feedback on the projects?',
-        a5: 'Email Carlos with the button at the end of this page. Feedback is welcome before launch.',
+      projects: {
+        title: 'Open-source projects',
+        comingSoon: 'Coming soon',
+        live: 'Live',
+        licence: 'Licence',
+        platform: 'Platform',
+        notYet: 'GitHub link on launch day',
+        viewOnGithub: 'View on GitHub',
+        ccaasManagement:
+          'Open-source web app to compare, migrate and snapshot Genesys Cloud orgs, and manage users and flows.',
+        contactCenterSkills:
+          'Open-source AI agent skills for Genesys Cloud (Architect flows, Data Actions, routing, flow analytics) and Amazon Connect, with evals and a with/without benchmark.',
       },
       close: {
-        title: 'Email Carlos about the projects',
-        line: 'Feedback on either project is welcome before launch.',
+        title: 'Follow the launch on LinkedIn',
+        line: 'Each repository opens on GitHub the day it launches, announced on LinkedIn.',
+        button: 'Follow on LinkedIn',
       },
       footer: {
         lede: 'Open-source tools for contact center teams, by Carlos Castanedo Perea.',
-        elsewhere: 'Elsewhere',
+        contact: 'Contact',
+        email: 'Email',
         disclaimer: 'Not affiliated with Genesys or Amazon.',
       },
       notFound: {
@@ -119,71 +90,42 @@
         notFoundDescription: 'La página que buscas no existe en Building Contact Centers.',
       },
       ui: { skip: 'Ir al contenido', navLabel: 'Principal', langLabel: 'Idioma', menu: 'Menú' },
-      nav: {
-        projects: 'Proyectos',
-        skills: 'Skills',
-        about: 'Sobre Carlos',
-        faq: 'Preguntas',
-        menuGroup: 'Proyectos open-source',
-        menuCcaas: 'Compara y migra organizaciones de Genesys Cloud',
-        menuSkills: 'Skills y evals para agentes de IA',
-      },
-      cta: { main: 'Escribir a Carlos', projects: 'Ver los proyectos', home: 'Ir a la página de inicio' },
+      nav: { about: 'Sobre mí', projects: 'Proyectos' },
+      cta: { projects: 'Ver los proyectos', home: 'Ir a la página de inicio' },
       hero: {
         title: 'Herramientas open-source para contact centers',
-        lead: 'ccaas-management compara, migra y guarda snapshots de organizaciones de Genesys Cloud. contact-center-skills enseña a los agentes de IA a montar flujos de Architect, Data Actions y enrutamiento.',
+        lead: 'Herramientas para construir y operar contact centers en Genesys Cloud y Amazon Connect. Por Carlos Castanedo Perea.',
       },
       facts: { projects: 'Proyectos', licences: 'Licencias', platforms: 'Plataformas' },
-      projects: { comingSoon: 'Muy pronto', github: 'en GitHub' },
-      ccaas: {
-        title: 'ccaas-management compara dos organizaciones de Genesys Cloud',
-        lead: 'Eliges una organización de origen y otra de destino. Te lista cada cola, flujo, skill y código de cierre que no coincide, te enseña el cambio línea a línea y lo copia.',
-        windowAlt:
-          'ccaas-management comparando una organización PRE y otra PRO: la lista de objetos que difieren junto al cambio línea a línea del flujo de entrada principal',
-      },
-      skills: {
-        title: ['Skills de agentes de IA para contact centers. ', 'Licencia MIT.'],
-        lead: 'contact-center-skills cubre Genesys Cloud y Amazon Connect, con evals y un benchmark con y sin skills.',
-        card1Title: 'Skills para flujos de Architect, Data Actions y enrutamiento',
-        card1Body: 'Pides un cambio y el agente carga la skill que conoce esa parte de la plataforma.',
-        card2Title: 'Skills de contact center, medidas con evals',
-        card2Body: 'El mismo modelo cumple el 39 % de los criterios sin las skills y el 100 % con ellas.',
-        card2Alt:
-          'Gráfico del benchmark: el mismo modelo cumple el 39 % de los criterios sin las skills y el 100 % con ellas',
-      },
-      open: {
-        title: 'Herramientas de contact center, en abierto',
-        lead: 'Los dos proyectos salen del día a día: diseñar, comparar y migrar configuraciones de Genesys Cloud.',
-      },
       about: {
         title: 'Sobre Carlos Castanedo Perea',
-        text: 'Soy desarrollador de software y trabajo con contact centers. Creo herramientas para diseñar, comparar, migrar y operar configuraciones de Genesys Cloud, y las publico como open source.',
+        text: 'Soy desarrollador de software especializado en contact centers. Creo herramientas open-source prácticas para diseñar, comparar, migrar y operar configuraciones de forma fiable.',
         linkedin: 'Seguir a Carlos en LinkedIn',
         github: 'Ver a Carlos en GitHub',
         photoAlt: 'Retrato de Carlos Castanedo Perea',
       },
-      faq: {
-        title: 'Preguntas',
-        lead: 'Sobre el lanzamiento, las licencias y quién está detrás de los proyectos.',
-        link: 'Ver los datos de contacto',
-        q1: '¿Cuándo se publican las herramientas de contact center?',
-        a1: 'De momento los dos son privados. Cada proyecto tendrá su enlace a GitHub el día que abra su repositorio, y se anunciará en el LinkedIn de Carlos.',
-        q2: '¿Tienen relación con Genesys o Amazon?',
-        a2: 'No. Son proyectos independientes. Genesys Cloud y Amazon Connect se nombran solo para decir con qué funcionan.',
-        q3: '¿Qué permiten las licencias?',
-        a3: 'ccaas-management es AGPL-3.0: puedes usarlo y modificarlo, y compartir tus cambios si lo ofreces como servicio. contact-center-skills es MIT.',
-        q4: '¿Qué plataformas cubren?',
-        a4: 'ccaas-management funciona con Genesys Cloud. contact-center-skills cubre Genesys Cloud y Amazon Connect.',
-        q5: '¿Cómo envío comentarios sobre los proyectos?',
-        a5: 'Escribe a Carlos con el botón del final de esta página. Los comentarios son bienvenidos antes del lanzamiento.',
+      projects: {
+        title: 'Proyectos open-source',
+        comingSoon: 'Próximamente',
+        live: 'Disponible',
+        licence: 'Licencia',
+        platform: 'Plataforma',
+        notYet: 'Enlace a GitHub el día del lanzamiento',
+        viewOnGithub: 'Ver en GitHub',
+        ccaasManagement:
+          'Aplicación web open-source para comparar, migrar y hacer snapshots de organizaciones de Genesys Cloud, además de gestionar usuarios y flujos.',
+        contactCenterSkills:
+          'Skills open-source para agentes de IA en Genesys Cloud (flujos de Architect, Data Actions, enrutamiento, analítica de flujos) y Amazon Connect, con evaluaciones y un benchmark con y sin skill.',
       },
       close: {
-        title: 'Escribe a Carlos sobre los proyectos',
-        line: 'Cualquier comentario sobre los proyectos es bienvenido antes del lanzamiento.',
+        title: 'Sigue el lanzamiento en LinkedIn',
+        line: 'Cada repositorio se abre en GitHub el día de su lanzamiento, y se anuncia en LinkedIn.',
+        button: 'Seguir en LinkedIn',
       },
       footer: {
         lede: 'Herramientas open-source para equipos de contact center, por Carlos Castanedo Perea.',
-        elsewhere: 'En otros sitios',
+        contact: 'Contacto',
+        email: 'Email',
         disclaimer: 'Sin relación con Genesys ni Amazon.',
       },
       notFound: {
@@ -227,23 +169,28 @@
     return 'en';
   }
 
+  // Each project card shows a badge (Coming soon / Live) and, once live, a link to its repository.
   function renderProjects(dict) {
-    document.querySelectorAll('[data-project]').forEach(function (host) {
-      const config = PROJECTS[host.getAttribute('data-project')];
+    document.querySelectorAll('[data-project]').forEach(function (card) {
+      const config = PROJECTS[card.getAttribute('data-project')];
       if (!config) return;
-      host.textContent = '';
+      const badge = card.querySelector('[data-project-badge]');
+      if (badge) badge.textContent = config.live ? dict.projects.live : dict.projects.comingSoon;
+      const action = card.querySelector('[data-project-action]');
+      if (!action) return;
+      action.textContent = '';
       if (config.live && config.repoUrl) {
         const link = document.createElement('a');
         link.className = 'link';
         link.href = config.repoUrl;
         link.rel = 'noopener noreferrer';
-        link.textContent = config.name + ' ' + dict.projects.github;
-        host.appendChild(link);
+        link.textContent = dict.projects.viewOnGithub;
+        action.appendChild(link);
       } else {
-        const status = document.createElement('span');
-        status.className = 't-label';
-        status.textContent = dict.projects.comingSoon + ' · ' + config.licence;
-        host.appendChild(status);
+        const note = document.createElement('span');
+        note.className = 't-label';
+        note.textContent = dict.projects.notYet;
+        action.appendChild(note);
       }
     });
   }
