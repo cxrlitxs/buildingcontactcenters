@@ -1,417 +1,330 @@
 /**
- * Building Contact Centers — Configuration, i18n dictionary, and UI helpers.
+ * Building Contact Centers: project switches and the EN/ES dictionary.
  *
- * - To show the author portrait: add `assets/me.jpg` and set `MEDIA.portrait`.
- * - To show a project image/GIF: add the file under `assets/img/` and set `image`.
- * - To flip a project card from "Coming soon" to live: set `live: true`.
+ * - To flip a project from "Coming soon" to live: set `live: true` in PROJECTS.
+ * - Every visible string lives in DICTIONARY; the HTML holds the English text as the fallback.
+ * - The layout, motion, diagrams and effects come from the kit in /assets (system.js and friends).
  */
-
 (function () {
   'use strict';
 
-  /* --------------------------------------------------------------------------
-     Media & project configuration
-     -------------------------------------------------------------------------- */
-  const MEDIA = {
-    portrait: '/assets/me.jpg',
-  };
-
   const PROJECTS = {
     ccaasManagement: {
-      live: false, // Flip to `true` once the repository is public
+      name: 'ccaas-management',
+      live: false, // flip to `true` once the repository is public
       repoUrl: 'https://github.com/cxrlitxs/ccaas-management',
-      image: '/assets/img/ccaas-management.png',
+      licence: 'AGPL-3.0',
     },
     contactCenterSkills: {
-      live: false, // Flip to `true` once the repository is public
+      name: 'contact-center-skills',
+      live: false, // flip to `true` once the repository is public
       repoUrl: 'https://github.com/cxrlitxs/contact-center-skills',
-      image: '/assets/img/contact-center-skills.png',
+      licence: 'MIT',
     },
   };
 
-  /* --------------------------------------------------------------------------
-     Bilingual dictionary (EN default + natural Spain Spanish)
-     -------------------------------------------------------------------------- */
+  const SUPPORTED_LANGS = ['en', 'es'];
+  const STORAGE_KEY = 'bcc_lang';
+
   const DICTIONARY = {
     en: {
       meta: {
-        title: 'Building Contact Centers — By Carlos Castanedo Perea',
+        title: 'Building Contact Centers: open-source tools for contact center teams',
         description:
-          'Open-source tools for building and running contact centers, by Carlos Castanedo Perea.',
-        notFoundTitle: 'Page not found — Building Contact Centers',
-        notFoundDescription: 'The page you are looking for does not exist.',
+          'Two open-source projects by Carlos Castanedo Perea: ccaas-management for Genesys Cloud orgs, and contact-center-skills for AI agents.',
+        notFoundTitle: 'Page not found: Building Contact Centers',
+        notFoundDescription: 'The page you are looking for does not exist on Building Contact Centers.',
       },
-      ui: {
-        skipToContent: 'Skip to main content',
-        langSwitchLabel: 'Language',
-        brandName: 'Building Contact Centers',
+      ui: { skip: 'Skip to content', navLabel: 'Main', langLabel: 'Language', menu: 'Menu' },
+      nav: {
+        projects: 'Projects',
+        skills: 'Skills',
+        about: 'About',
+        faq: 'Questions',
+        menuGroup: 'Open-source projects',
+        menuCcaas: 'Compare and migrate Genesys Cloud orgs',
+        menuSkills: 'Skills and evals for AI agents',
       },
+      cta: { main: 'Email Carlos', projects: 'See the projects', home: 'Go to the home page' },
       hero: {
-        title: 'Building Contact Centers',
-        tagline: 'Open-source tools for building and running contact centers.',
-        byline: 'By Carlos Castanedo Perea',
-        photoAlt: 'Portrait of Carlos Castanedo Perea',
+        title: 'Open-source tools for contact center teams',
+        lead: 'ccaas-management compares, migrates and snapshots Genesys Cloud orgs. contact-center-skills teaches AI agents to build Architect flows, Data Actions and routing.',
       },
-      flow: {
-        caption:
-          'Contact center routing flow: Inbound to Routing, branching to Data Action and AI Agent, then handing off to Queue and Agent.',
-        channels: 'voice · digital · api',
-        inboundTitle: 'Inbound',
-        inboundSub: 'Voice · Digital',
-        routingTitle: 'Routing',
-        routingSub: 'Intent & rules',
-        dataTitle: 'Data Action',
-        dataSub: 'CRM & APIs',
-        aiTitle: 'AI Agent',
-        aiSub: 'Skills & tools',
-        queueTitle: 'Queue / Agent',
-        queueSub: 'Context handoff',
+      facts: { projects: 'Projects', licences: 'Licences', platforms: 'Platforms' },
+      projects: { comingSoon: 'Coming soon', github: 'on GitHub' },
+      ccaas: {
+        title: 'ccaas-management compares two Genesys Cloud orgs',
+        lead: 'Pick a source and a target org. It lists every queue, flow, skill and wrap-up code that differs, shows each change line by line and copies it across.',
+        windowAlt:
+          'ccaas-management comparing a PRE and a PRO org: a list of objects that differ beside the line-by-line change to the main inbound call flow',
+      },
+      skills: {
+        title: ['AI agent skills for contact centers. ', 'MIT licence.'],
+        lead: 'contact-center-skills covers Genesys Cloud and Amazon Connect, with evals and a with/without benchmark.',
+        card1Title: 'Skills for Architect flows, Data Actions and routing',
+        card1Body: 'Ask for a change and the agent loads the skill that knows that part of the platform.',
+        card2Title: 'Contact center skills, measured with evals',
+        card2Body: 'The same model passes 39% of the grading criteria without the skills and 100% with them.',
+        card2Alt:
+          'Benchmark chart: the same model passes 39% of the grading criteria without the skills and 100% with them',
+      },
+      open: {
+        title: 'Contact center tooling, in the open',
+        lead: 'Both projects come from day-to-day work designing, comparing and migrating Genesys Cloud configurations.',
       },
       about: {
-        label: 'About',
-        text: "I'm a software developer specializing in contact centers. I build practical open-source tools to design, compare, migrate and operate configurations reliably.",
+        title: 'About Carlos Castanedo Perea',
+        text: "I'm a software developer who works on contact centers. I build tools to design, compare, migrate and run Genesys Cloud configurations, and publish them as open source.",
+        linkedin: 'Follow Carlos on LinkedIn',
+        github: 'See Carlos on GitHub',
+        photoAlt: 'Portrait of Carlos Castanedo Perea',
       },
-      projects: {
-        label: 'Projects',
-        heading: 'Open-source projects',
-        comingSoon: 'Coming soon',
-        live: 'Live',
-        viewOnGithub: 'View on GitHub',
-        licenseLabel: 'Licence',
-        ccaasManagement: {
-          description:
-            'Open-source web app to compare, migrate, and snapshot Genesys Cloud orgs, and manage users and flows.',
-          imageAlt: 'ccaas-management comparing a PRE and a PRO environment, with the differences per item',
-          license: 'AGPL-3.0',
-        },
-        contactCenterSkills: {
-          description:
-            'Open-source AI agent skills for Genesys Cloud (Architect flows, Data Actions, routing, flow analytics…) and Amazon Connect, with evals and a with/without benchmark.',
-          imageAlt: 'Benchmark chart: the same model passes 39% of the grading criteria without the skills and 100% with them',
-          license: 'MIT',
-        },
+      faq: {
+        title: 'Questions',
+        lead: 'About the launch, the licences and who is behind the projects.',
+        link: 'See contact details',
+        q1: 'When do the contact center tools go public?',
+        a1: "Both are still private. Each project gets its GitHub link the day its repository opens, announced on Carlos's LinkedIn.",
+        q2: 'Are they affiliated with Genesys or Amazon?',
+        a2: 'No. They are independent projects. Genesys Cloud and Amazon Connect are named only to say what they work with.',
+        q3: 'What do the licences allow?',
+        a3: 'ccaas-management is AGPL-3.0: run it and change it, and share your changes if you offer it as a service. contact-center-skills is MIT.',
+        q4: 'Which platforms do they cover?',
+        a4: 'ccaas-management works with Genesys Cloud. contact-center-skills covers Genesys Cloud and Amazon Connect.',
+        q5: 'How do I send feedback on the projects?',
+        a5: 'Email Carlos with the button at the end of this page. Feedback is welcome before launch.',
+      },
+      close: {
+        title: 'Email Carlos about the projects',
+        line: 'Feedback on either project is welcome before launch.',
       },
       footer: {
-        github: 'GitHub',
-        linkedin: 'LinkedIn',
-        email: 'Email',
-        emailAria: 'Email carloscastanedo.dev@gmail.com',
+        lede: 'Open-source tools for contact center teams, by Carlos Castanedo Perea.',
+        elsewhere: 'Elsewhere',
         disclaimer: 'Not affiliated with Genesys or Amazon.',
       },
       notFound: {
-        code: 'ERROR 404',
-        title: 'Page not found',
-        message:
-          "The page you're looking for doesn't exist or may have moved.",
-        backHome: 'Back to home',
+        label: 'Error 404',
+        title: 'This page does not exist',
+        message: 'The address may be mistyped, or the page has moved. The projects are on the home page.',
       },
     },
 
     es: {
       meta: {
-        title: 'Building Contact Centers — Por Carlos Castanedo Perea',
+        title: 'Building Contact Centers: herramientas open-source para equipos de contact center',
         description:
-          'Herramientas open-source para construir y operar contact centers, por Carlos Castanedo Perea.',
-        notFoundTitle: 'Página no encontrada — Building Contact Centers',
-        notFoundDescription: 'La página que buscas no existe.',
+          'Dos proyectos open-source de Carlos Castanedo Perea: ccaas-management para organizaciones de Genesys Cloud y contact-center-skills para agentes de IA.',
+        notFoundTitle: 'Página no encontrada: Building Contact Centers',
+        notFoundDescription: 'La página que buscas no existe en Building Contact Centers.',
       },
-      ui: {
-        skipToContent: 'Ir al contenido principal',
-        langSwitchLabel: 'Idioma',
-        brandName: 'Building Contact Centers',
+      ui: { skip: 'Ir al contenido', navLabel: 'Principal', langLabel: 'Idioma', menu: 'Menú' },
+      nav: {
+        projects: 'Proyectos',
+        skills: 'Skills',
+        about: 'Sobre Carlos',
+        faq: 'Preguntas',
+        menuGroup: 'Proyectos open-source',
+        menuCcaas: 'Compara y migra organizaciones de Genesys Cloud',
+        menuSkills: 'Skills y evals para agentes de IA',
       },
+      cta: { main: 'Escribir a Carlos', projects: 'Ver los proyectos', home: 'Ir a la página de inicio' },
       hero: {
-        title: 'Building Contact Centers',
-        tagline: 'Herramientas open-source para construir y operar contact centers.',
-        byline: 'Por Carlos Castanedo Perea',
-        photoAlt: 'Retrato de Carlos Castanedo Perea',
+        title: 'Herramientas open-source para contact centers',
+        lead: 'ccaas-management compara, migra y guarda snapshots de organizaciones de Genesys Cloud. contact-center-skills enseña a los agentes de IA a montar flujos de Architect, Data Actions y enrutamiento.',
       },
-      flow: {
-        caption:
-          'Flujo de enrutamiento de contact center: de Entrada a Enrutamiento, bifurcándose hacia Data Action y Agente IA, hasta Cola y Agente.',
-        channels: 'voz · digital · api',
-        inboundTitle: 'Entrada',
-        inboundSub: 'Voz · Digital',
-        routingTitle: 'Enrutamiento',
-        routingSub: 'Reglas e intención',
-        dataTitle: 'Data Action',
-        dataSub: 'CRM y APIs',
-        aiTitle: 'Agente IA',
-        aiSub: 'Skills y herramientas',
-        queueTitle: 'Cola / Agente',
-        queueSub: 'Transferencia',
+      facts: { projects: 'Proyectos', licences: 'Licencias', platforms: 'Plataformas' },
+      projects: { comingSoon: 'Muy pronto', github: 'en GitHub' },
+      ccaas: {
+        title: 'ccaas-management compara dos organizaciones de Genesys Cloud',
+        lead: 'Eliges una organización de origen y otra de destino. Te lista cada cola, flujo, skill y código de cierre que no coincide, te enseña el cambio línea a línea y lo copia.',
+        windowAlt:
+          'ccaas-management comparando una organización PRE y otra PRO: la lista de objetos que difieren junto al cambio línea a línea del flujo de entrada principal',
+      },
+      skills: {
+        title: ['Skills de agentes de IA para contact centers. ', 'Licencia MIT.'],
+        lead: 'contact-center-skills cubre Genesys Cloud y Amazon Connect, con evals y un benchmark con y sin skills.',
+        card1Title: 'Skills para flujos de Architect, Data Actions y enrutamiento',
+        card1Body: 'Pides un cambio y el agente carga la skill que conoce esa parte de la plataforma.',
+        card2Title: 'Skills de contact center, medidas con evals',
+        card2Body: 'El mismo modelo cumple el 39 % de los criterios sin las skills y el 100 % con ellas.',
+        card2Alt:
+          'Gráfico del benchmark: el mismo modelo cumple el 39 % de los criterios sin las skills y el 100 % con ellas',
+      },
+      open: {
+        title: 'Herramientas de contact center, en abierto',
+        lead: 'Los dos proyectos salen del día a día: diseñar, comparar y migrar configuraciones de Genesys Cloud.',
       },
       about: {
-        label: 'Sobre mí',
-        text: 'Soy desarrollador de software especializado en contact centers. Creo herramientas open-source prácticas para diseñar, comparar, migrar y operar configuraciones de forma fiable.',
+        title: 'Sobre Carlos Castanedo Perea',
+        text: 'Soy desarrollador de software y trabajo con contact centers. Creo herramientas para diseñar, comparar, migrar y operar configuraciones de Genesys Cloud, y las publico como open source.',
+        linkedin: 'Seguir a Carlos en LinkedIn',
+        github: 'Ver a Carlos en GitHub',
+        photoAlt: 'Retrato de Carlos Castanedo Perea',
       },
-      projects: {
-        label: 'Proyectos',
-        heading: 'Proyectos open-source',
-        comingSoon: 'Próximamente',
-        live: 'Disponible',
-        viewOnGithub: 'Ver en GitHub',
-        licenseLabel: 'Licencia',
-        ccaasManagement: {
-          description:
-            'Aplicación web open-source para comparar, migrar y hacer snapshots de organizaciones de Genesys Cloud, además de gestionar usuarios y flujos.',
-          imageAlt: 'ccaas-management comparando un entorno PRE y uno PRO, con las diferencias de cada elemento',
-          license: 'AGPL-3.0',
-        },
-        contactCenterSkills: {
-          description:
-            'Skills open-source para agentes de IA en Genesys Cloud (flujos de Architect, Data Actions, enrutamiento, analítica de flujos…) y Amazon Connect, con evaluaciones y un benchmark con y sin skill.',
-          imageAlt: 'Gráfico del benchmark: el mismo modelo cumple el 39 % de los criterios sin las skills y el 100 % con ellas',
-          license: 'MIT',
-        },
+      faq: {
+        title: 'Preguntas',
+        lead: 'Sobre el lanzamiento, las licencias y quién está detrás de los proyectos.',
+        link: 'Ver los datos de contacto',
+        q1: '¿Cuándo se publican las herramientas de contact center?',
+        a1: 'De momento los dos son privados. Cada proyecto tendrá su enlace a GitHub el día que abra su repositorio, y se anunciará en el LinkedIn de Carlos.',
+        q2: '¿Tienen relación con Genesys o Amazon?',
+        a2: 'No. Son proyectos independientes. Genesys Cloud y Amazon Connect se nombran solo para decir con qué funcionan.',
+        q3: '¿Qué permiten las licencias?',
+        a3: 'ccaas-management es AGPL-3.0: puedes usarlo y modificarlo, y compartir tus cambios si lo ofreces como servicio. contact-center-skills es MIT.',
+        q4: '¿Qué plataformas cubren?',
+        a4: 'ccaas-management funciona con Genesys Cloud. contact-center-skills cubre Genesys Cloud y Amazon Connect.',
+        q5: '¿Cómo envío comentarios sobre los proyectos?',
+        a5: 'Escribe a Carlos con el botón del final de esta página. Los comentarios son bienvenidos antes del lanzamiento.',
+      },
+      close: {
+        title: 'Escribe a Carlos sobre los proyectos',
+        line: 'Cualquier comentario sobre los proyectos es bienvenido antes del lanzamiento.',
       },
       footer: {
-        github: 'GitHub',
-        linkedin: 'LinkedIn',
-        email: 'Correo',
-        emailAria: 'Enviar correo a carloscastanedo.dev@gmail.com',
-        disclaimer: 'Sin afiliación con Genesys ni Amazon.',
+        lede: 'Herramientas open-source para equipos de contact center, por Carlos Castanedo Perea.',
+        elsewhere: 'En otros sitios',
+        disclaimer: 'Sin relación con Genesys ni Amazon.',
       },
       notFound: {
-        code: 'ERROR 404',
-        title: 'Página no encontrada',
-        message: 'La página que buscas no existe o puede haberse movido.',
-        backHome: 'Volver al inicio',
+        label: 'Error 404',
+        title: 'Esta página no existe',
+        message: 'Puede que la dirección esté mal escrita o que la página se haya movido. Los proyectos están en la página de inicio.',
       },
     },
   };
 
-  const STORAGE_KEY = 'bcc_lang';
-  const SUPPORTED_LANGS = ['en', 'es'];
-
-  function getNestedValue(obj, path) {
-    return path.split('.').reduce(function (acc, key) {
-      return acc && typeof acc === 'object' ? acc[key] : undefined;
-    }, obj);
+  function lookup(dict, key) {
+    return key.split('.').reduce(function (obj, part) {
+      return obj && obj[part] !== undefined ? obj[part] : undefined;
+    }, dict);
   }
 
   function readStoredLang() {
     try {
       const value = window.localStorage.getItem(STORAGE_KEY);
-      if (value && SUPPORTED_LANGS.indexOf(value) !== -1) {
-        return value;
-      }
+      return SUPPORTED_LANGS.indexOf(value) !== -1 ? value : null;
     } catch (_err) {
-      // Ignore storage restrictions (e.g. private mode or blocked storage)
+      return null; // storage blocked (private mode, policies)
     }
-    return null;
   }
 
   function writeStoredLang(lang) {
     try {
       window.localStorage.setItem(STORAGE_KEY, lang);
     } catch (_err) {
-      // Ignore storage restrictions
+      // storage blocked: the choice lasts for this page view only
     }
   }
 
   function detectBrowserLang() {
-    const candidates =
-      Array.isArray(navigator.languages) && navigator.languages.length > 0
-        ? navigator.languages
-        : [navigator.language || 'en'];
-
-    for (let i = 0; i < candidates.length; i += 1) {
-      const code = String(candidates[i] || '').toLowerCase();
-      if (code.startsWith('es')) {
-        return 'es';
-      }
-      if (code.startsWith('en')) {
-        return 'en';
-      }
+    const list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'en'];
+    for (let i = 0; i < list.length; i += 1) {
+      const code = String(list[i] || '').toLowerCase();
+      if (code.startsWith('es')) return 'es';
+      if (code.startsWith('en')) return 'en';
     }
     return 'en';
   }
 
-  function createGithubIcon() {
-    const svgNS = 'http://www.w3.org/2000/svg';
-    const svg = document.createElementNS(svgNS, 'svg');
-    svg.setAttribute('viewBox', '0 0 24 24');
-    svg.setAttribute('aria-hidden', 'true');
-    svg.setAttribute('fill', 'currentColor');
-
-    const path = document.createElementNS(svgNS, 'path');
-    path.setAttribute(
-      'd',
-      'M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.18 1.18a11.06 11.06 0 0 1 5.8 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.77.11 3.06.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.4-5.26 5.68.41.36.78 1.06.78 2.14 0 1.54-.01 2.79-.01 3.17 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z'
-    );
-    svg.appendChild(path);
-    return svg;
+  function renderProjects(dict) {
+    document.querySelectorAll('[data-project]').forEach(function (host) {
+      const config = PROJECTS[host.getAttribute('data-project')];
+      if (!config) return;
+      host.textContent = '';
+      if (config.live && config.repoUrl) {
+        const link = document.createElement('a');
+        link.className = 'link';
+        link.href = config.repoUrl;
+        link.rel = 'noopener noreferrer';
+        link.textContent = config.name + ' ' + dict.projects.github;
+        host.appendChild(link);
+      } else {
+        const status = document.createElement('span');
+        status.className = 't-label';
+        status.textContent = dict.projects.comingSoon + ' · ' + config.licence;
+        host.appendChild(status);
+      }
+    });
   }
 
-  function renderPortrait(dict) {
-    const slot = document.querySelector('[data-portrait-slot]');
-    if (!slot) {
-      return;
-    }
-
-    if (!MEDIA.portrait) {
-      slot.hidden = true;
-      slot.textContent = '';
-      return;
-    }
-
-    let img = slot.querySelector('img');
-    if (!img) {
-      img = document.createElement('img');
-      img.className = 'hero-photo';
-      img.width = 160;
-      img.height = 160;
-      img.decoding = 'async';
-      img.setAttribute('fetchpriority', 'high');
-      slot.appendChild(img);
-    }
-    img.src = MEDIA.portrait;
-    img.alt = dict.hero.photoAlt;
-    slot.hidden = false;
-  }
-
-  function renderProjectCards(dict) {
-    const cards = document.querySelectorAll('[data-project]');
-    cards.forEach(function (card) {
-      const key = card.getAttribute('data-project');
-      const config = PROJECTS[key];
-      if (!config) {
-        return;
-      }
-
-      const mediaSlot = card.querySelector('[data-project-media]');
-      if (mediaSlot) {
-        if (config.image) {
-          let img = mediaSlot.querySelector('img');
-          if (!img) {
-            img = document.createElement('img');
-            img.width = 1200;
-            img.height = 675;
-            img.loading = 'lazy';
-            img.decoding = 'async';
-            mediaSlot.appendChild(img);
-          }
-          img.src = config.image;
-          img.alt =
-            (dict.projects[key] && dict.projects[key].imageAlt) || key;
-          mediaSlot.hidden = false;
-        } else {
-          mediaSlot.hidden = true;
-          mediaSlot.textContent = '';
+  // Each diagram holds its English spec in data-diagram and its Spanish one in data-diagram-es.
+  // Before the kit's mount.js runs, the right spec is put in place; after that, a change of
+  // language redraws the diagram through the kit's own mount().
+  let diagramsMounted = false;
+  function swapDiagrams(lang) {
+    const els = document.querySelectorAll('.dg[data-diagram-es]');
+    els.forEach(function (el) {
+      if (!el.hasAttribute('data-diagram-en')) el.setAttribute('data-diagram-en', el.getAttribute('data-diagram'));
+      el.setAttribute('data-diagram', el.getAttribute(lang === 'es' ? 'data-diagram-es' : 'data-diagram-en'));
+    });
+    if (!diagramsMounted) return;
+    import('/assets/diagrams/diagram.js').then(function (mod) {
+      els.forEach(function (el) {
+        try {
+          mod.default.mount(el, JSON.parse(el.getAttribute('data-diagram')));
+        } catch (err) {
+          console.error(err);
         }
-      }
-
-      const badge = card.querySelector('[data-project-badge]');
-      if (badge) {
-        badge.textContent = config.live
-          ? dict.projects.live
-          : dict.projects.comingSoon;
-        badge.classList.toggle('badge--live', Boolean(config.live));
-      }
-
-      const actionSlot = card.querySelector('[data-project-action]');
-      if (actionSlot) {
-        actionSlot.textContent = '';
-
-        if (config.live && config.repoUrl) {
-          const link = document.createElement('a');
-          link.className = 'btn btn--primary';
-          link.href = config.repoUrl;
-          link.target = '_blank';
-          link.rel = 'noopener noreferrer';
-          link.appendChild(createGithubIcon());
-          link.appendChild(document.createTextNode(dict.projects.viewOnGithub));
-          actionSlot.appendChild(link);
-        } else {
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'btn btn--disabled';
-          btn.disabled = true;
-          btn.appendChild(createGithubIcon());
-          btn.appendChild(document.createTextNode(dict.projects.viewOnGithub));
-          actionSlot.appendChild(btn);
-        }
-      }
+      });
     });
   }
 
   function applyLanguage(lang) {
     const safeLang = SUPPORTED_LANGS.indexOf(lang) !== -1 ? lang : 'en';
     const dict = DICTIONARY[safeLang];
+    const isNotFound = document.body.getAttribute('data-page') === '404';
 
     document.documentElement.lang = safeLang;
-
-    // Update page title & meta description
-    const isNotFound = document.body.getAttribute('data-page') === '404';
     document.title = isNotFound ? dict.meta.notFoundTitle : dict.meta.title;
+    const description = document.querySelector('meta[name="description"]');
+    if (description) description.setAttribute('content', isNotFound ? dict.meta.notFoundDescription : dict.meta.description);
 
-    const metaDesc = document.querySelector('meta[name="description"]');
-    if (metaDesc) {
-      metaDesc.setAttribute(
-        'content',
-        isNotFound ? dict.meta.notFoundDescription : dict.meta.description
-      );
-    }
-
-    // Update text content
     document.querySelectorAll('[data-i18n]').forEach(function (el) {
-      const key = el.getAttribute('data-i18n');
-      const value = getNestedValue(dict, key);
-      if (typeof value === 'string') {
-        el.textContent = value;
-      }
+      const value = lookup(dict, el.getAttribute('data-i18n'));
+      if (typeof value === 'string') el.textContent = value;
     });
 
-    // Update alt attributes
-    document.querySelectorAll('[data-i18n-alt]').forEach(function (el) {
-      const key = el.getAttribute('data-i18n-alt');
-      const value = getNestedValue(dict, key);
-      if (typeof value === 'string') {
-        el.setAttribute('alt', value);
-      }
+    // a heading with a grey second sentence: [main sentence, muted sentence], built as nodes
+    document.querySelectorAll('[data-i18n-html]').forEach(function (el) {
+      const value = lookup(dict, el.getAttribute('data-i18n-html'));
+      if (!Array.isArray(value)) return;
+      const muted = document.createElement('span');
+      muted.className = 'muted';
+      muted.textContent = value[1];
+      el.replaceChildren(document.createTextNode(value[0]), muted);
     });
 
-    // Update aria-label attributes
-    document.querySelectorAll('[data-i18n-aria-label]').forEach(function (el) {
-      const key = el.getAttribute('data-i18n-aria-label');
-      const value = getNestedValue(dict, key);
-      if (typeof value === 'string') {
-        el.setAttribute('aria-label', value);
-      }
+    [['data-i18n-alt', 'alt'], ['data-i18n-aria-label', 'aria-label']].forEach(function (pair) {
+      document.querySelectorAll('[' + pair[0] + ']').forEach(function (el) {
+        const value = lookup(dict, el.getAttribute(pair[0]));
+        if (typeof value === 'string') el.setAttribute(pair[1], value);
+      });
     });
 
-    // Update toggle pressed state
+    swapDiagrams(safeLang);
+
     document.querySelectorAll('[data-lang-btn]').forEach(function (btn) {
-      const isSelected = btn.getAttribute('data-lang-btn') === safeLang;
-      btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+      btn.setAttribute('aria-pressed', btn.getAttribute('data-lang-btn') === safeLang ? 'true' : 'false');
     });
 
-    // Render portrait and project cards
-    renderPortrait(dict);
-    renderProjectCards(dict);
-  }
-
-  function initYear() {
-    const yearEl = document.getElementById('current-year');
-    if (yearEl) {
-      yearEl.textContent = String(new Date().getFullYear());
-    }
+    renderProjects(dict);
   }
 
   function init() {
-    initYear();
+    document.querySelectorAll('[data-year]').forEach(function (el) {
+      el.textContent = String(new Date().getFullYear());
+    });
 
-    const initialLang = readStoredLang() || detectBrowserLang();
-    applyLanguage(initialLang);
+    applyLanguage(readStoredLang() || detectBrowserLang());
+    diagramsMounted = true;
 
     document.querySelectorAll('[data-lang-btn]').forEach(function (btn) {
       btn.addEventListener('click', function () {
         const chosen = btn.getAttribute('data-lang-btn');
-        if (chosen && SUPPORTED_LANGS.indexOf(chosen) !== -1) {
-          writeStoredLang(chosen);
-          applyLanguage(chosen);
-        }
+        if (SUPPORTED_LANGS.indexOf(chosen) === -1) return;
+        writeStoredLang(chosen);
+        applyLanguage(chosen);
       });
     });
   }
