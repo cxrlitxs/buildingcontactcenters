@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-type="software" data-radius="soft" data-buttons="pill" data-motion>
+<html lang="en" data-type="software" data-radius="soft" data-buttons="pill" data-ground="sky" data-motion>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -8,8 +8,8 @@
 <meta name="author" content="Carlos Castanedo Perea">
 <meta name="site-kind" content="software">
 <meta name="page-type" content="software">
-<meta name="theme-color" content="#161c1a" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#f3f2ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1624" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f3f6f9" media="(prefers-color-scheme: light)">
 <link rel="canonical" href="https://buildingcontactcenters.com/">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
@@ -39,13 +39,13 @@
 <link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
 <link rel="stylesheet" href="assets/layout/layout.css">
 <link rel="stylesheet" href="assets/icons/icon.css">
-<!-- palette green-black-bone, type geist (start.mjs); the light grade below follows prefers-color-scheme -->
+<!-- palette night blue and cyan, type geist (start.mjs); the light grade below follows prefers-color-scheme -->
 <style>
 :root {
-  --p-bg: #161c1a; --p-surface: #1f2725; --p-ink: #e3e2da; --p-muted: #8e948d;
-  --p-accent: #9fc7b8; --p-accent-ink: #161c1a; --p-action: #9fc7b8; --p-action-ink: #161c1a;
-  --p-inv-bg: #e3e2da; --p-inv-surface: #d3d2cb; --p-inv-ink: #161c1a; --p-inv-muted: #555a55;
-  --p-inv-accent: #161c1a; --p-inv-accent-ink: #e3e2da; --p-inv-action: #161c1a; --p-inv-action-ink: #e3e2da;
+  --p-bg: #0e1624; --p-surface: #172235; --p-ink: #e6edf5; --p-muted: #8b9ab0;
+  --p-accent: #6fd3e6; --p-accent-ink: #0e1624; --p-action: #6fd3e6; --p-action-ink: #0e1624;
+  --p-inv-bg: #e6edf5; --p-inv-surface: #d5dee9; --p-inv-ink: #0e1624; --p-inv-muted: #4f5d70;
+  --p-inv-accent: #0e1624; --p-inv-accent-ink: #e6edf5; --p-inv-action: #0e1624; --p-inv-action-ink: #e6edf5;
   --font-display: "Geist", system-ui, sans-serif;
   --font-text: "Geist", system-ui, sans-serif;
   --font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
@@ -55,10 +55,10 @@
 }
 @media (prefers-color-scheme: light) {
   :root {
-    --p-bg: #f3f2ec; --p-surface: #e8e7df; --p-ink: #161c1a; --p-muted: #555b56;
-    --p-accent: #2b6553; --p-accent-ink: #ffffff; --p-action: #2b6553; --p-action-ink: #ffffff;
-    --p-inv-bg: #161c1a; --p-inv-surface: #1f2725; --p-inv-ink: #e3e2da; --p-inv-muted: #9aa098;
-    --p-inv-accent: #9fc7b8; --p-inv-accent-ink: #161c1a; --p-inv-action: #9fc7b8; --p-inv-action-ink: #161c1a;
+    --p-bg: #f3f6f9; --p-surface: #e4ebf2; --p-ink: #0e1624; --p-muted: #4f5d70;
+    --p-accent: #0b6f86; --p-accent-ink: #ffffff; --p-action: #0b6f86; --p-action-ink: #ffffff;
+    --p-inv-bg: #0e1624; --p-inv-surface: #172235; --p-inv-ink: #e6edf5; --p-inv-muted: #8b9ab0;
+    --p-inv-accent: #6fd3e6; --p-inv-accent-ink: #0e1624; --p-inv-action: #6fd3e6; --p-inv-action-ink: #0e1624;
   }
 }
 </style>
@@ -75,14 +75,14 @@
   .hero-flow > .dg { position: absolute; inset: 0; }
   @media (max-width: 1199px), (max-height: 760px) { .hero-flow { display: none; } }
   .hero-projects { position: relative; z-index: 1; list-style: none; margin: 0; padding: clamp(20px, 3vw, 40px); height: 100%; box-sizing: border-box; display: grid; align-content: center; gap: var(--s-4); }
-  .hero-project { display: grid; gap: var(--s-3); padding: var(--s-5); border-radius: 16px; background: color-mix(in oklab, #0d1211 82%, transparent); border: 1px solid color-mix(in oklab, #e3e2da 14%, transparent); color: #e3e2da; text-decoration: none; backdrop-filter: blur(6px); }
+  .hero-project { display: grid; gap: var(--s-3); padding: var(--s-5); border-radius: 16px; background: color-mix(in oklab, #0a111c 82%, transparent); border: 1px solid color-mix(in oklab, #e6edf5 14%, transparent); color: #e6edf5; text-decoration: none; backdrop-filter: blur(6px); }
   .hero-project__top { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); flex-wrap: wrap; }
   .hero-project__name { font: 500 clamp(16px, 1.5vw, 20px)/1.2 var(--font-mono); min-width: 0; overflow-wrap: anywhere; }
   @media (max-width: 639px) { .hero-projects { padding: 16px; } .hero-project { padding: var(--s-4); } }
-  .hero-project__soon { font: 500 12px/1 var(--font-mono); padding: 6px 10px; border-radius: 999px; background: #9fc7b8; color: #161c1a; white-space: nowrap; }
-  .hero-project__desc { font-size: var(--t-body); line-height: 1.45; color: #d3d2cb; }
+  .hero-project__soon { font: 500 12px/1 var(--font-mono); padding: 6px 10px; border-radius: 999px; background: #6fd3e6; color: #0e1624; white-space: nowrap; }
+  .hero-project__desc { font-size: var(--t-body); line-height: 1.45; color: #c8d3e0; }
   .hero-project__tags { display: flex; flex-wrap: wrap; gap: 6px; }
-  .hero-project__tags span { font: 500 12px/1 var(--font-mono); padding: 6px 10px; border-radius: 999px; border: 1px solid color-mix(in oklab, #e3e2da 22%, transparent); color: #e3e2da; }
+  .hero-project__tags span { font: 500 12px/1 var(--font-mono); padding: 6px 10px; border-radius: 999px; border: 1px solid color-mix(in oklab, #e6edf5 22%, transparent); color: #e6edf5; }
   .lang-switch { display: inline-flex; gap: 2px; padding: 0; border-radius: 999px; background: var(--surface); }
   .lang-switch button { min-width: 44px; height: 40px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); font: 500 var(--t-label)/1 var(--font-mono); cursor: pointer; }
   .lang-switch button[aria-pressed="true"] { background: var(--surface); color: var(--ink); }
@@ -104,8 +104,8 @@
   }
   @media (min-width: 640px) and (max-height: 860px) { #projects .panel { --p-h: 220px; } }
   @media (max-width: 639px) { #projects .panel { --p-h: 440px; } }
-  #projects .panel .dg { --dg-muted: #353b37; }
-  #projects .panel .dg .dg-cap { --dg-ink: #161c1a; }
+  #projects .panel .dg { --dg-muted: #2b3646; }
+  #projects .panel .dg .dg-cap { --dg-ink: #0e1624; }
   .about__photo { aspect-ratio: 1 / 1; width: 100%; }
   @media (min-width: 1024px) and (max-width: 1279px) {
     #about > .wrap > .grid > .span-6 { grid-column: 1 / span 6; }
@@ -117,7 +117,7 @@
 <script src="/assets/js/main.js" defer></script>
 </head>
 <body>
-<!-- deal: hero split, palette green-black-bone, type geist, radius soft, nav centre, footer dark, buttons pill, mark stack, effect grain-gradient.
+<!-- deal: hero split, palette night blue and cyan, type geist, radius soft, nav centre, footer dark, buttons pill, mark stack, effect grain-gradient.
      Structure follows the owner's earlier page: hero, about, projects, footer. The email lives only in the footer. -->
 <header class="nav nav--centre">
   <div class="wrap nav__bar">
