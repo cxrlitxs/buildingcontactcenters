@@ -69,6 +69,9 @@
 <!-- page CSS: only what sits inside a visual, the language switch and the project cards -->
 <style>
   .hero__byline { color: var(--muted); font: 500 var(--t-label)/1.4 var(--font-mono); }
+  .hero-flow { position: relative; height: 190px; margin-top: var(--s-6); }
+  .hero-flow > .dg { position: absolute; inset: 0; }
+  @media (max-width: 1199px), (max-height: 760px) { .hero-flow { display: none; } }
   .hero-projects { position: relative; z-index: 1; list-style: none; margin: 0; padding: clamp(20px, 3vw, 40px); height: 100%; box-sizing: border-box; display: grid; align-content: center; gap: var(--s-4); }
   .hero-project { display: grid; gap: var(--s-3); padding: var(--s-5); border-radius: 16px; background: color-mix(in oklab, #0d1211 82%, transparent); border: 1px solid color-mix(in oklab, #e3e2da 14%, transparent); color: #e3e2da; text-decoration: none; backdrop-filter: blur(6px); }
   .hero-project__top { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); flex-wrap: wrap; }
@@ -144,6 +147,7 @@
           <div><dt data-i18n="facts.licences">Licences</dt><dd>AGPL-3.0, MIT</dd></div>
           <div><dt data-i18n="facts.platforms">Platform</dt><dd>Genesys Cloud</dd></div>
         </dl>
+        <div class="hero-flow"><div class="dg" data-diagram='{"layout": "free", "ground": "none", "alt": "An inbound call reaches the main menu, which sends it to a Data Action or to an AI agent; both hand it to a queue.", "nodes": [{"id": "call", "label": "Inbound call", "icon": "ui:phone-incoming", "at": [0.075, 0.5]}, {"id": "menu", "label": "Menu", "icon": "ui:list", "at": [0.32, 0.5]}, {"id": "data", "label": "Data Action", "icon": "ui:braces", "at": [0.6, 0.2]}, {"id": "ai", "label": "AI agent", "icon": "ui:bot", "at": [0.6, 0.8]}, {"id": "queue", "label": "Queue", "icon": "ui:headset", "done": true, "at": [0.9, 0.5]}], "edges": [{"from": "call", "to": "menu"}, {"from": "menu", "to": "data", "curve": "elbow"}, {"from": "menu", "to": "ai", "curve": "elbow"}, {"from": "data", "to": "queue", "curve": "elbow"}, {"from": "ai", "to": "queue", "curve": "elbow"}]}' data-diagram-es='{"layout": "free", "ground": "none", "alt": "Una llamada entrante llega al menú, que la envía a una Data Action o a un agente de IA; los dos la pasan a una cola.", "nodes": [{"id": "call", "label": "Llamada", "icon": "ui:phone-incoming", "at": [0.075, 0.5]}, {"id": "menu", "label": "Menú", "icon": "ui:list", "at": [0.32, 0.5]}, {"id": "data", "label": "Data Action", "icon": "ui:braces", "at": [0.6, 0.2]}, {"id": "ai", "label": "Agente IA", "icon": "ui:bot", "at": [0.6, 0.8]}, {"id": "queue", "label": "Cola", "icon": "ui:headset", "done": true, "at": [0.9, 0.5]}], "edges": [{"from": "call", "to": "menu"}, {"from": "menu", "to": "data", "curve": "elbow"}, {"from": "menu", "to": "ai", "curve": "elbow"}, {"from": "data", "to": "queue", "curve": "elbow"}, {"from": "ai", "to": "queue", "curve": "elbow"}]}'></div></div>
       </div>
       <div class="hero__media span-5 start-8" data-fx="grain-gradient" data-fx-seed="7">
         <ul class="hero-projects" aria-label="Projects" data-i18n-aria-label="nav.projects">
