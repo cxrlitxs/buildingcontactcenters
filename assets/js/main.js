@@ -39,8 +39,8 @@
       nav: { about: 'About', projects: 'Projects' },
       cta: { projects: 'See the projects', home: 'Go to the home page' },
       hero: {
-        title: 'Open-source tools for contact center teams',
-        lead: 'Tools for building and running contact centers on Genesys Cloud. By Carlos Castanedo Perea.',
+        lead: 'Open-source tools for building and running contact centers on Genesys Cloud.',
+        byline: 'By Carlos Castanedo Perea',
       },
       facts: { projects: 'Projects', licences: 'Licences', platforms: 'Platform' },
       about: {
@@ -58,6 +58,8 @@
         platform: 'Platform',
         notYet: 'GitHub link on launch day',
         viewOnGithub: 'View on GitHub',
+        ccaasShort: 'Compare, migrate and snapshot Genesys Cloud orgs.',
+        skillsShort: 'AI agent skills for Genesys Cloud, with evals and a benchmark.',
         ccaasManagement:
           'Open-source web app to compare, migrate and snapshot Genesys Cloud orgs, and manage users and flows.',
         contactCenterSkills:
@@ -93,8 +95,8 @@
       nav: { about: 'Sobre mí', projects: 'Proyectos' },
       cta: { projects: 'Ver los proyectos', home: 'Ir a la página de inicio' },
       hero: {
-        title: 'Herramientas open-source para contact centers',
-        lead: 'Herramientas para construir y operar contact centers en Genesys Cloud. Por Carlos Castanedo Perea.',
+        lead: 'Herramientas open-source para construir y operar contact centers en Genesys Cloud.',
+        byline: 'Por Carlos Castanedo Perea',
       },
       facts: { projects: 'Proyectos', licences: 'Licencias', platforms: 'Plataforma' },
       about: {
@@ -112,6 +114,8 @@
         platform: 'Plataforma',
         notYet: 'Enlace a GitHub el día del lanzamiento',
         viewOnGithub: 'Ver en GitHub',
+        ccaasShort: 'Compara, migra y hace snapshots de organizaciones de Genesys Cloud.',
+        skillsShort: 'Skills de agentes de IA para Genesys Cloud, con evals y benchmark.',
         ccaasManagement:
           'Aplicación web open-source para comparar, migrar y hacer snapshots de organizaciones de Genesys Cloud, además de gestionar usuarios y flujos.',
         contactCenterSkills:
