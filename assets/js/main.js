@@ -52,6 +52,21 @@
         byline: 'By Carlos Castanedo Perea',
         photoAlt: 'Portrait of Carlos Castanedo Perea',
       },
+      flow: {
+        caption:
+          'Contact center routing flow: Inbound to Routing, branching to Data Action and AI Agent, then handing off to Queue and Agent.',
+        channels: 'voice · digital · api',
+        inboundTitle: 'Inbound',
+        inboundSub: 'Voice · Digital',
+        routingTitle: 'Routing',
+        routingSub: 'Intent & rules',
+        dataTitle: 'Data Action',
+        dataSub: 'CRM & APIs',
+        aiTitle: 'AI Agent',
+        aiSub: 'Skills & tools',
+        queueTitle: 'Queue / Agent',
+        queueSub: 'Context handoff',
+      },
       about: {
         label: 'About',
         text: "I'm a software developer specializing in contact centers. I build practical open-source tools to design, compare, migrate and operate configurations reliably.",
@@ -110,6 +125,21 @@
         tagline: 'Herramientas open-source para construir y operar contact centers.',
         byline: 'Por Carlos Castanedo Perea',
         photoAlt: 'Retrato de Carlos Castanedo Perea',
+      },
+      flow: {
+        caption:
+          'Flujo de enrutamiento de contact center: de Entrada a Enrutamiento, bifurcándose hacia Data Action y Agente IA, hasta Cola y Agente.',
+        channels: 'voz · digital · api',
+        inboundTitle: 'Entrada',
+        inboundSub: 'Voz · Digital',
+        routingTitle: 'Enrutamiento',
+        routingSub: 'Reglas e intención',
+        dataTitle: 'Data Action',
+        dataSub: 'CRM y APIs',
+        aiTitle: 'Agente IA',
+        aiSub: 'Skills y herramientas',
+        queueTitle: 'Cola / Agente',
+        queueSub: 'Transferencia',
       },
       about: {
         label: 'Sobre mí',
