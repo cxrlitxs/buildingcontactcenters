@@ -95,6 +95,11 @@
   .project__action { min-height: 44px; display: flex; align-items: center; }
   .project__action .link { display: inline-flex; align-items: center; gap: 8px; }
   #projects .panel { --p-h: 280px; }
+  @media (min-width: 1024px) {
+    #projects .grid:has(> .project) { row-gap: var(--s-3); }
+    #projects .project { display: grid; grid-row: span 5; grid-template-rows: subgrid; align-content: start; }
+    #projects .project > .panel { min-height: max(var(--p-h), var(--dg-min, 0px)); }
+  }
   @media (min-width: 640px) and (max-height: 860px) { #projects .panel { --p-h: 220px; } }
   @media (max-width: 639px) { #projects .panel { --p-h: 440px; } }
   #projects .panel .dg { --dg-muted: #353b37; }
