@@ -68,7 +68,16 @@
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
 <!-- page CSS: only what sits inside a visual, the language switch and the project cards -->
 <style>
-  .hero__media > .dg { position: absolute; inset: 0; z-index: 1; }
+  .hero__byline { color: var(--muted); font: 500 var(--t-label)/1.4 var(--font-mono); }
+  .hero-projects { position: relative; z-index: 1; list-style: none; margin: 0; padding: clamp(20px, 3vw, 40px); height: 100%; box-sizing: border-box; display: grid; align-content: center; gap: var(--s-4); }
+  .hero-project { display: grid; gap: var(--s-3); padding: var(--s-5); border-radius: 16px; background: color-mix(in oklab, #0d1211 82%, transparent); border: 1px solid color-mix(in oklab, #e3e2da 14%, transparent); color: #e3e2da; text-decoration: none; backdrop-filter: blur(6px); }
+  .hero-project__top { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); flex-wrap: wrap; }
+  .hero-project__name { font: 500 clamp(16px, 1.5vw, 20px)/1.2 var(--font-mono); min-width: 0; overflow-wrap: anywhere; }
+  @media (max-width: 639px) { .hero-projects { padding: 16px; } .hero-project { padding: var(--s-4); } }
+  .hero-project__soon { font: 500 12px/1 var(--font-mono); padding: 6px 10px; border-radius: 999px; background: #9fc7b8; color: #161c1a; white-space: nowrap; }
+  .hero-project__desc { font-size: var(--t-body); line-height: 1.45; color: #d3d2cb; }
+  .hero-project__tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .hero-project__tags span { font: 500 12px/1 var(--font-mono); padding: 6px 10px; border-radius: 999px; border: 1px solid color-mix(in oklab, #e3e2da 22%, transparent); color: #e3e2da; }
   .lang-switch { display: inline-flex; gap: 2px; padding: 0; border-radius: 999px; background: var(--surface); }
   .lang-switch button { min-width: 44px; height: 40px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); font: 500 var(--t-label)/1 var(--font-mono); cursor: pointer; }
   .lang-switch button[aria-pressed="true"] { background: var(--surface); color: var(--ink); }
@@ -105,8 +114,8 @@
     <a class="skip-link" href="#top" data-i18n="ui.skip">Skip to content</a>
     <a class="nav__logo" href="#top"><span class="mark" data-mark="stack" aria-hidden="true"></span><span class="nav__name">Building Contact Centers</span></a>
     <nav class="nav__links" aria-label="Main" data-i18n-aria-label="ui.navLabel">
-      <div class="nav__item"><a class="nav__link" href="#about" data-i18n="nav.about">About</a></div>
       <div class="nav__item"><a class="nav__link" href="#projects" data-i18n="nav.projects">Projects</a></div>
+      <div class="nav__item"><a class="nav__link" href="#about" data-i18n="nav.about">About</a></div>
     </nav>
     <div class="nav__actions">
       <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria-label="ui.langLabel">
@@ -124,8 +133,9 @@
   <section class="hero hero--split" data-enter aria-labelledby="hero-h">
     <div class="wrap"><div class="hero-text grid hero__grid">
       <div class="hero__text span-6">
-        <h1 id="hero-h" data-i18n="hero.title">Open-source tools for contact center teams</h1>
-        <p class="hero__lead" data-i18n="hero.lead">Tools for building and running contact centers on Genesys Cloud. By Carlos Castanedo Perea.</p>
+        <h1 id="hero-h">Building Contact Centers</h1>
+        <p class="hero__lead" data-i18n="hero.lead">Open-source tools for building and running contact centers on Genesys Cloud.</p>
+        <p class="hero__byline" data-i18n="hero.byline">By Carlos Castanedo Perea</p>
         <div class="btn-row">
           <a class="btn btn--primary" href="#projects"><span data-i18n="cta.projects">See the projects</span><svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
         </div>
@@ -136,12 +146,58 @@
         </dl>
       </div>
       <div class="hero__media span-5 start-8" data-fx="grain-gradient" data-fx-seed="7">
-        <div class="dg" data-diagram='{"layout":"free","alt":"An inbound call reaches the main menu, which sends it to a Data Action or to an AI agent; both hand it to a queue.","nodes":[{"id":"call","label":"Inbound call","icon":"ui:phone-incoming","at":[0.5,0.13],"atCompact":[0.5,0.12]},{"id":"menu","label":"Main menu","icon":"ui:list","at":[0.5,0.35],"atCompact":[0.5,0.36]},{"id":"data","label":"Data Action","icon":"ui:braces","at":[0.27,0.58],"atCompact":[0.27,0.62]},{"id":"ai","label":"AI agent","icon":"ui:bot","at":[0.73,0.58],"atCompact":[0.73,0.62]},{"id":"queue","label":"Billing queue","icon":"ui:headset","done":true,"at":[0.5,0.82],"atCompact":[0.5,0.88]}],"edges":[{"from":"call","to":"menu"},{"from":"menu","to":"data","curve":"elbow"},{"from":"menu","to":"ai","curve":"elbow"},{"from":"data","to":"queue","curve":"elbow"},{"from":"ai","to":"queue","curve":"elbow"}]}' data-diagram-es='{"layout":"free","alt":"Una llamada entrante llega al menú principal, que la envía a una Data Action o a un agente de IA; los dos la pasan a una cola.","nodes":[{"id":"call","label":"Llamada entrante","icon":"ui:phone-incoming","at":[0.5,0.13],"atCompact":[0.5,0.12]},{"id":"menu","label":"Menú principal","icon":"ui:list","at":[0.5,0.35],"atCompact":[0.5,0.36]},{"id":"data","label":"Data Action","icon":"ui:braces","at":[0.27,0.58],"atCompact":[0.27,0.62]},{"id":"ai","label":"Agente de IA","icon":"ui:bot","at":[0.73,0.58],"atCompact":[0.73,0.62]},{"id":"queue","label":"Cola de facturación","icon":"ui:headset","done":true,"at":[0.5,0.82],"atCompact":[0.5,0.88]}],"edges":[{"from":"call","to":"menu"},{"from":"menu","to":"data","curve":"elbow"},{"from":"menu","to":"ai","curve":"elbow"},{"from":"data","to":"queue","curve":"elbow"},{"from":"ai","to":"queue","curve":"elbow"}]}'></div>
+        <ul class="hero-projects" aria-label="Projects" data-i18n-aria-label="nav.projects">
+          <li><a class="hero-project" href="#ccaas-management">
+            <span class="hero-project__top"><span class="hero-project__name">ccaas-management</span><span class="hero-project__soon" data-i18n="projects.comingSoon">Coming soon</span></span>
+            <span class="hero-project__desc" data-i18n="projects.ccaasShort">Compare, migrate and snapshot Genesys Cloud orgs.</span>
+            <span class="hero-project__tags"><span>AGPL-3.0</span><span>Genesys Cloud</span></span>
+          </a></li>
+          <li><a class="hero-project" href="#contact-center-skills">
+            <span class="hero-project__top"><span class="hero-project__name">contact-center-skills</span><span class="hero-project__soon" data-i18n="projects.comingSoon">Coming soon</span></span>
+            <span class="hero-project__desc" data-i18n="projects.skillsShort">AI agent skills for Genesys Cloud, with evals and a benchmark.</span>
+            <span class="hero-project__tags"><span>MIT</span><span>Genesys Cloud</span></span>
+          </a></li>
+        </ul>
       </div>
     </div></div>
   </section>
 
-  <section class="section ground-surface" id="about" aria-labelledby="about-h">
+
+  <section class="section ground-surface" id="projects" style="--hm: 2" aria-labelledby="projects-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="projects-h" data-i18n="projects.title">Open-source projects</h2>
+      </div>
+      <div class="grid">
+        <article class="card card--row card--open project span-6" id="ccaas-management" data-project="ccaasManagement">
+          <div class="project__head"><h3>ccaas-management</h3><span class="project__badge" data-project-badge data-i18n="projects.comingSoon">Coming soon</span></div>
+          <p data-i18n="projects.ccaasManagement">Open-source web app to compare, migrate and snapshot Genesys Cloud orgs, and manage users and flows.</p>
+          <dl class="project__meta">
+            <div><dt data-i18n="projects.licence">Licence</dt><dd>AGPL-3.0</dd></div>
+            <div><dt data-i18n="projects.platform">Platform</dt><dd>Genesys Cloud</dd></div>
+          </dl>
+          <p class="project__action" data-project-action><span class="t-label" data-i18n="projects.notYet">GitHub link on launch day</span></p>
+          <div class="panel">
+            <div class="dg" data-diagram='{"layout": "hub", "alt": "ccaas-management compares, migrates and snapshots Genesys Cloud orgs, and manages users and flows.", "center": {"label": "ccaas-management", "icon": "ui:server"}, "spokes": [{"label": "Compare orgs", "icon": "ui:git-compare"}, {"label": "Migrate", "icon": "ui:arrow-right-left"}, {"label": "Snapshots", "icon": "ui:camera"}, {"label": "Users", "icon": "ui:users"}, {"label": "Flows", "icon": "ui:git-branch"}]}' data-diagram-es='{"layout": "hub", "alt": "ccaas-management compara, migra y hace snapshots de organizaciones de Genesys Cloud, y gestiona usuarios y flujos.", "center": {"label": "ccaas-management", "icon": "ui:server"}, "spokes": [{"label": "Comparar orgs", "icon": "ui:git-compare"}, {"label": "Migrar", "icon": "ui:arrow-right-left"}, {"label": "Snapshots", "icon": "ui:camera"}, {"label": "Usuarios", "icon": "ui:users"}, {"label": "Flujos", "icon": "ui:git-branch"}]}'></div>
+          </div>
+        </article>
+        <article class="card card--row card--open project span-6" id="contact-center-skills" data-project="contactCenterSkills">
+          <div class="project__head"><h3>contact-center-skills</h3><span class="project__badge" data-project-badge data-i18n="projects.comingSoon">Coming soon</span></div>
+          <p data-i18n="projects.contactCenterSkills">Open-source AI agent skills for Genesys Cloud (Architect flows, Data Actions, routing, flow analytics), with evals and a with/without benchmark.</p>
+          <dl class="project__meta">
+            <div><dt data-i18n="projects.licence">Licence</dt><dd>MIT</dd></div>
+            <div><dt data-i18n="projects.platform">Platform</dt><dd>Genesys Cloud</dd></div>
+          </dl>
+          <p class="project__action" data-project-action><span class="t-label" data-i18n="projects.notYet">GitHub link on launch day</span></p>
+          <div class="panel">
+            <div class="dg" data-diagram='{"layout": "lanes", "alt": "A request goes to contact-center-skills, which hands it to the skill for Architect flows, Data Actions, routing or flow analytics.", "input": {"label": "Request", "icon": "ui:message-square"}, "core": {"label": "contact-center-skills", "icon": "ui:bot"}, "lanes": [{"label": "Flows", "icon": "ui:git-branch", "done": true}, {"label": "Data Actions", "icon": "ui:braces", "done": true}, {"label": "Routing", "icon": "ui:split", "done": true}, {"label": "Analytics", "icon": "ui:chart-line", "done": true}]}' data-diagram-es='{"layout": "lanes", "alt": "Una petición llega a contact-center-skills, que la pasa a la skill de flujos de Architect, Data Actions, enrutamiento o analítica de flujos.", "input": {"label": "Petición", "icon": "ui:message-square"}, "core": {"label": "contact-center-skills", "icon": "ui:bot"}, "lanes": [{"label": "Flujos", "icon": "ui:git-branch", "done": true}, {"label": "Data Actions", "icon": "ui:braces", "done": true}, {"label": "Enrutado", "icon": "ui:split", "done": true}, {"label": "Analítica", "icon": "ui:chart-line", "done": true}]}'></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="about" aria-labelledby="about-h">
     <div class="wrap">
       <div class="grid">
         <div class="span-6 stack-5">
@@ -154,40 +210,6 @@
             <img class="frame__img" src="assets/me.jpg" width="1080" height="1080" alt="Portrait of Carlos Castanedo Perea" data-i18n-alt="about.photoAlt" loading="lazy" data-source="client" data-subject="Carlos Castanedo Perea">
           </div>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="projects" style="--hm: 2" aria-labelledby="projects-h">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="projects-h" data-i18n="projects.title">Open-source projects</h2>
-      </div>
-      <div class="grid">
-        <article class="card card--row card--open project span-6" data-project="ccaasManagement">
-          <div class="project__head"><h3>ccaas-management</h3><span class="project__badge" data-project-badge data-i18n="projects.comingSoon">Coming soon</span></div>
-          <p data-i18n="projects.ccaasManagement">Open-source web app to compare, migrate and snapshot Genesys Cloud orgs, and manage users and flows.</p>
-          <dl class="project__meta">
-            <div><dt data-i18n="projects.licence">Licence</dt><dd>AGPL-3.0</dd></div>
-            <div><dt data-i18n="projects.platform">Platform</dt><dd>Genesys Cloud</dd></div>
-          </dl>
-          <p class="project__action" data-project-action><span class="t-label" data-i18n="projects.notYet">GitHub link on launch day</span></p>
-          <div class="panel">
-            <div class="dg" data-diagram='{"layout": "hub", "alt": "ccaas-management compares, migrates and snapshots Genesys Cloud orgs, and manages users and flows.", "center": {"label": "ccaas-management", "icon": "ui:server"}, "spokes": [{"label": "Compare orgs", "icon": "ui:git-compare"}, {"label": "Migrate", "icon": "ui:arrow-right-left"}, {"label": "Snapshots", "icon": "ui:camera"}, {"label": "Users", "icon": "ui:users"}, {"label": "Flows", "icon": "ui:git-branch"}]}' data-diagram-es='{"layout": "hub", "alt": "ccaas-management compara, migra y hace snapshots de organizaciones de Genesys Cloud, y gestiona usuarios y flujos.", "center": {"label": "ccaas-management", "icon": "ui:server"}, "spokes": [{"label": "Comparar orgs", "icon": "ui:git-compare"}, {"label": "Migrar", "icon": "ui:arrow-right-left"}, {"label": "Snapshots", "icon": "ui:camera"}, {"label": "Usuarios", "icon": "ui:users"}, {"label": "Flujos", "icon": "ui:git-branch"}]}'></div>
-          </div>
-        </article>
-        <article class="card card--row card--open project span-6" data-project="contactCenterSkills">
-          <div class="project__head"><h3>contact-center-skills</h3><span class="project__badge" data-project-badge data-i18n="projects.comingSoon">Coming soon</span></div>
-          <p data-i18n="projects.contactCenterSkills">Open-source AI agent skills for Genesys Cloud (Architect flows, Data Actions, routing, flow analytics), with evals and a with/without benchmark.</p>
-          <dl class="project__meta">
-            <div><dt data-i18n="projects.licence">Licence</dt><dd>MIT</dd></div>
-            <div><dt data-i18n="projects.platform">Platform</dt><dd>Genesys Cloud</dd></div>
-          </dl>
-          <p class="project__action" data-project-action><span class="t-label" data-i18n="projects.notYet">GitHub link on launch day</span></p>
-          <div class="panel">
-            <div class="dg" data-diagram='{"layout": "lanes", "alt": "A request goes to contact-center-skills, which hands it to the skill for Architect flows, Data Actions, routing or flow analytics.", "input": {"label": "Request", "icon": "ui:message-square"}, "core": {"label": "contact-center-skills", "icon": "ui:bot"}, "lanes": [{"label": "Flows", "icon": "ui:git-branch", "done": true}, {"label": "Data Actions", "icon": "ui:braces", "done": true}, {"label": "Routing", "icon": "ui:split", "done": true}, {"label": "Analytics", "icon": "ui:chart-line", "done": true}]}' data-diagram-es='{"layout": "lanes", "alt": "Una petición llega a contact-center-skills, que la pasa a la skill de flujos de Architect, Data Actions, enrutamiento o analítica de flujos.", "input": {"label": "Petición", "icon": "ui:message-square"}, "core": {"label": "contact-center-skills", "icon": "ui:bot"}, "lanes": [{"label": "Flujos", "icon": "ui:git-branch", "done": true}, {"label": "Data Actions", "icon": "ui:braces", "done": true}, {"label": "Enrutado", "icon": "ui:split", "done": true}, {"label": "Analítica", "icon": "ui:chart-line", "done": true}]}'></div>
-          </div>
-        </article>
       </div>
     </div>
   </section>
