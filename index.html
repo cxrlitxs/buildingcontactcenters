@@ -110,7 +110,7 @@
   .hero-project { display: grid; gap: var(--s-3); padding: var(--s-5); border-radius: 16px; background: color-mix(in oklab, #0a111c 82%, transparent); border: 1px solid color-mix(in oklab, #e6edf5 14%, transparent); color: #e6edf5; text-decoration: none; backdrop-filter: blur(6px); }
   .hero-project__top { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); flex-wrap: wrap; }
   .hero-project__name { font: 500 clamp(16px, 1.5vw, 20px)/1.2 var(--font-mono); min-width: 0; overflow-wrap: anywhere; }
-  @media (max-width: 639px) { .hero-projects { padding: 16px; } .hero-project { padding: var(--s-4); } }
+  @media (max-width: 639px) { .hero__media { height: auto; min-height: 0; aspect-ratio: auto; } .hero-projects { padding: 16px; height: auto; align-content: start; } .hero-project { padding: var(--s-4); } }
   .hero-project__soon { font: 500 12px/1 var(--font-mono); padding: 6px 10px; border-radius: 999px; background: #6fd3e6; color: #0e1624; white-space: nowrap; }
   .hero-project__desc { font-size: var(--t-body); line-height: 1.45; color: #c8d3e0; }
   .hero-project__tags { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -135,7 +135,8 @@
     #projects .project > .panel { min-height: max(var(--p-h), var(--dg-min, 0px)); }
   }
   @media (min-width: 640px) and (max-height: 860px) { #projects .panel { --p-h: 220px; } }
-  @media (max-width: 639px) { #projects .panel { --p-h: 440px; } }
+  @media (max-width: 639px) { #projects .panel { --p-h: 430px; } }
+  @media (max-width: 639px) and (max-height: 800px) { #projects .panel { --p-h: 360px; } }
   #projects .panel .dg { --dg-muted: #2b3646; }
   #projects .panel .dg .dg-cap { --dg-ink: #0e1624; }
   .about__photo { aspect-ratio: 1 / 1; width: 100%; }
@@ -221,7 +222,7 @@
           </dl>
           <p class="project__action" data-project-action><span class="t-label" data-i18n="projects.notYet">GitHub link on launch day</span></p>
           <div class="panel">
-            <div class="dg" data-diagram='{"layout": "hub", "alt": "ccaas-management compares, migrates and snapshots Genesys Cloud orgs, and manages users and flows.", "center": {"label": "ccaas-management", "icon": "ui:server"}, "spokes": [{"label": "Compare orgs", "icon": "ui:git-compare"}, {"label": "Migrate", "icon": "ui:arrow-right-left"}, {"label": "Snapshots", "icon": "ui:camera"}, {"label": "Users", "icon": "ui:users"}, {"label": "Flows", "icon": "ui:git-branch"}]}' data-diagram-es='{"layout": "hub", "alt": "ccaas-management compara, migra y hace snapshots de organizaciones de Genesys Cloud, y gestiona usuarios y flujos.", "center": {"label": "ccaas-management", "icon": "ui:server"}, "spokes": [{"label": "Comparar orgs", "icon": "ui:git-compare"}, {"label": "Migrar", "icon": "ui:arrow-right-left"}, {"label": "Snapshots", "icon": "ui:camera"}, {"label": "Usuarios", "icon": "ui:users"}, {"label": "Flujos", "icon": "ui:git-branch"}]}'></div>
+            <div class="dg" data-dg-phone="loop" data-diagram='{"layout": "hub", "alt": "ccaas-management compares, migrates and snapshots Genesys Cloud orgs, and manages users and flows.", "center": {"label": "ccaas-management", "icon": "ui:server"}, "spokes": [{"label": "Compare orgs", "icon": "ui:git-compare", "cap": true}, {"label": "Migrate", "icon": "ui:arrow-right-left", "cap": true}, {"label": "Snapshots", "icon": "ui:camera", "cap": true}, {"label": "Users", "icon": "ui:users", "cap": true}, {"label": "Flows", "icon": "ui:git-branch", "cap": true}]}' data-diagram-es='{"layout": "hub", "alt": "ccaas-management compara, migra y hace snapshots de organizaciones de Genesys Cloud, y gestiona usuarios y flujos.", "center": {"label": "ccaas-management", "icon": "ui:server"}, "spokes": [{"label": "Comparar orgs", "icon": "ui:git-compare", "cap": true}, {"label": "Migrar", "icon": "ui:arrow-right-left", "cap": true}, {"label": "Snapshots", "icon": "ui:camera", "cap": true}, {"label": "Usuarios", "icon": "ui:users", "cap": true}, {"label": "Flujos", "icon": "ui:git-branch", "cap": true}]}'></div>
           </div>
         </article>
         <article class="card card--row card--open project span-6" id="contact-center-skills" data-project="contactCenterSkills">
@@ -233,7 +234,7 @@
           </dl>
           <p class="project__action" data-project-action><span class="t-label" data-i18n="projects.notYet">GitHub link on launch day</span></p>
           <div class="panel">
-            <div class="dg" data-diagram='{"layout": "lanes", "alt": "A request goes to contact-center-skills, which hands it to the skill for Architect flows, Data Actions, routing or flow analytics.", "input": {"label": "Request", "icon": "ui:message-square"}, "core": {"label": "contact-center-skills", "icon": "ui:bot"}, "lanes": [{"label": "Flows", "icon": "ui:git-branch", "done": true}, {"label": "Data Actions", "icon": "ui:braces", "done": true}, {"label": "Routing", "icon": "ui:split", "done": true}, {"label": "Analytics", "icon": "ui:chart-line", "done": true}]}' data-diagram-es='{"layout": "lanes", "alt": "Una petición llega a contact-center-skills, que la pasa a la skill de flujos de Architect, Data Actions, enrutamiento o analítica de flujos.", "input": {"label": "Petición", "icon": "ui:message-square"}, "core": {"label": "contact-center-skills", "icon": "ui:bot"}, "lanes": [{"label": "Flujos", "icon": "ui:git-branch", "done": true}, {"label": "Data Actions", "icon": "ui:braces", "done": true}, {"label": "Enrutado", "icon": "ui:split", "done": true}, {"label": "Analítica", "icon": "ui:chart-line", "done": true}]}'></div>
+            <div class="dg" data-dg-phone="loop" data-diagram='{"layout": "lanes", "alt": "A request goes to contact-center-skills, which hands it to the skill for Architect flows, Data Actions, routing or flow analytics.", "input": {"label": "Request", "icon": "ui:message-square"}, "core": {"label": "contact-center-skills", "icon": "ui:bot"}, "lanes": [{"label": "Flows", "icon": "ui:git-branch", "done": true}, {"label": "Data Actions", "icon": "ui:braces", "done": true}, {"label": "Routing", "icon": "ui:split", "done": true}, {"label": "Analytics", "icon": "ui:chart-line", "done": true}]}' data-diagram-es='{"layout": "lanes", "alt": "Una petición llega a contact-center-skills, que la pasa a la skill de flujos de Architect, Data Actions, enrutamiento o analítica de flujos.", "input": {"label": "Petición", "icon": "ui:message-square"}, "core": {"label": "contact-center-skills", "icon": "ui:bot"}, "lanes": [{"label": "Flujos", "icon": "ui:git-branch", "done": true}, {"label": "Data Actions", "icon": "ui:braces", "done": true}, {"label": "Enrutado", "icon": "ui:split", "done": true}, {"label": "Analítica", "icon": "ui:chart-line", "done": true}]}'></div>
           </div>
         </article>
       </div>
