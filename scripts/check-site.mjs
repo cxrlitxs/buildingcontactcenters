@@ -1,17 +1,19 @@
 // Static checks for the site: local references resolve and no unexpected email addresses ship.
-import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
+import { readFileSync, existsSync, readdirSync, lstatSync } from 'node:fs';
 import { join, extname } from 'node:path';
 import { buildEs } from './build-es.mjs';
 
 const ROOT = process.cwd();
 const ALLOWED_EMAILS = new Set(['carloscastanedo.dev@gmail.com']);
-const SKIP_DIRS = new Set(['.git', '.github', 'node_modules', 'scripts']);
+const SKIP_DIRS = new Set(['.git', '.github', '.taste-skill', 'node_modules', 'scripts']);
 const TEXT_EXT = new Set(['.html', '.css', '.js', '.json', '.xml', '.txt', '.md', '']);
 
 function walk(dir) {
   return readdirSync(dir).flatMap((name) => {
     const path = join(dir, name);
-    if (statSync(path).isDirectory()) return SKIP_DIRS.has(name) ? [] : walk(path);
+    const stat = lstatSync(path); // lstat: a dangling link left by a local tool is skipped, not followed
+    if (stat.isSymbolicLink()) return [];
+    if (stat.isDirectory()) return SKIP_DIRS.has(name) ? [] : walk(path);
     return [path];
   });
 }
