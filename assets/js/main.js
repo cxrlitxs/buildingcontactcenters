@@ -2,7 +2,11 @@
  * Building Contact Centers: project switches and the EN/ES dictionary.
  *
  * - To flip a project from "Coming soon" to live: set `live: true` in PROJECTS.
- * - Every visible string lives in DICTIONARY; the HTML holds the English text as the fallback.
+ * - Every visible string lives in DICTIONARY; index.html holds the English text.
+ * - es/index.html is generated from index.html and the Spanish strings by scripts/build-es.mjs:
+ *   after changing either, run `node scripts/build-es.mjs` (CI fails while it is stale).
+ * - On / and /es/ the page's own language wins; the EN/ES links store the choice for the next visit.
+ *   The 404 page has buttons and switches its language in place.
  * - The layout, motion, diagrams and effects come from the kit in /assets (system.js and friends).
  */
 (function () {
@@ -34,6 +38,9 @@
           'Two open-source projects by Carlos Castanedo Perea: ccaas-management for Genesys Cloud orgs, and contact-center-skills for AI agents.',
         notFoundTitle: 'Page not found: Building Contact Centers',
         notFoundDescription: 'The page you are looking for does not exist on Building Contact Centers.',
+        shareDescription: 'ccaas-management and contact-center-skills, two open-source projects by Carlos Castanedo Perea.',
+        shareImageAlt:
+          'Building Contact Centers: open-source tools for building and running contact centers on Genesys Cloud, by Carlos Castanedo Perea.',
       },
       ui: { skip: 'Skip to content', navLabel: 'Main', langLabel: 'Language', menu: 'Menu' },
       nav: { about: 'About', projects: 'Projects' },
@@ -90,6 +97,9 @@
           'Dos proyectos open-source de Carlos Castanedo Perea: ccaas-management para organizaciones de Genesys Cloud y contact-center-skills para agentes de IA.',
         notFoundTitle: 'Página no encontrada: Building Contact Centers',
         notFoundDescription: 'La página que buscas no existe en Building Contact Centers.',
+        shareDescription: 'ccaas-management y contact-center-skills, dos proyectos open-source de Carlos Castanedo Perea.',
+        shareImageAlt:
+          'Building Contact Centers: herramientas open-source para construir y operar contact centers en Genesys Cloud, por Carlos Castanedo Perea.',
       },
       ui: { skip: 'Ir al contenido', navLabel: 'Principal', langLabel: 'Idioma', menu: 'Menú' },
       nav: { about: 'Sobre mí', projects: 'Proyectos' },
@@ -267,8 +277,16 @@
       el.textContent = String(new Date().getFullYear());
     });
 
-    applyLanguage(readStoredLang() || detectBrowserLang());
+    // / and /es/ say which language they are in (they carry hreflang alternates); the 404 page does not
+    const pageLang = document.querySelector('link[rel="alternate"][hreflang]') ? document.documentElement.lang : null;
+    applyLanguage(pageLang || readStoredLang() || detectBrowserLang());
     diagramsMounted = true;
+
+    document.querySelectorAll('[data-lang-link]').forEach(function (link) {
+      link.addEventListener('click', function () {
+        writeStoredLang(link.getAttribute('data-lang-link'));
+      });
+    });
 
     document.querySelectorAll('[data-lang-btn]').forEach(function (btn) {
       btn.addEventListener('click', function () {
