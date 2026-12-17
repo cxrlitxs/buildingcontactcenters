@@ -110,7 +110,9 @@
   .hero-project { display: grid; gap: var(--s-3); padding: var(--s-5); border-radius: 16px; background: color-mix(in oklab, #0a111c 82%, transparent); border: 1px solid color-mix(in oklab, #e6edf5 14%, transparent); color: #e6edf5; text-decoration: none; backdrop-filter: blur(6px); }
   .hero-project__top { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); flex-wrap: wrap; }
   .hero-project__name { font: 500 clamp(16px, 1.5vw, 20px)/1.2 var(--font-mono); min-width: 0; overflow-wrap: anywhere; }
-  @media (max-width: 639px) { .hero__media { height: auto; min-height: 0; aspect-ratio: auto; } .hero-projects { padding: 16px; height: auto; align-content: start; } .hero-project { padding: var(--s-4); } }
+  /* a phone: the hero grows with its two tiles instead of clipping the second one on short screens */
+  @media (max-width: 639px) { .hero > .wrap { grid-template-rows: auto; } .hero > .wrap > .hero-text, .hero-text.hero__grid { height: auto; grid-template-rows: auto; } .hero--split .hero__media { flex: 0 0 auto; min-height: 0; } }
+  @media (max-width: 639px) { .hero__media { height: auto; min-height: 0; aspect-ratio: auto; } .hero-projects { padding: 16px; height: auto; align-content: start; gap: var(--s-3); } .hero-project { padding: var(--s-4); gap: var(--s-2); } .hero-projects .hero-project__tags { display: none; } .hero-projects .hero-project__desc { font-size: var(--t-small); } .hero--split .hero__media { margin-top: var(--s-5); } }
   .hero-project__soon { font: 500 12px/1 var(--font-mono); padding: 6px 10px; border-radius: 999px; background: #6fd3e6; color: #0e1624; white-space: nowrap; }
   .hero-project__desc { font-size: var(--t-body); line-height: 1.45; color: #c8d3e0; }
   .hero-project__tags { display: flex; flex-wrap: wrap; gap: 6px; }
