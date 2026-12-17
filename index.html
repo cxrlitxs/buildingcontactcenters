@@ -11,6 +11,11 @@
 <meta name="theme-color" content="#0e1624" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#f3f6f9" media="(prefers-color-scheme: light)">
 <link rel="canonical" href="https://buildingcontactcenters.com/">
+<link rel="alternate" hreflang="en" href="https://buildingcontactcenters.com/">
+<link rel="alternate" hreflang="es" href="https://buildingcontactcenters.com/es/">
+<link rel="alternate" hreflang="x-default" href="https://buildingcontactcenters.com/">
+<!-- a visitor who chose Spanish, or whose browser prefers it and who has not chosen, goes to /es/ (not copied to /es/) -->
+<script data-lang-redirect>(function(){var l=null;try{l=localStorage.getItem('bcc_lang')}catch(e){}if(!l){var n=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||''];for(var i=0;i<n.length;i++){var c=String(n[i]).toLowerCase();if(c.indexOf('es')===0){l='es';break}if(c.indexOf('en')===0){l='en';break}}}if(l==='es')location.replace('/es/'+location.hash)})()</script>
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="icon" href="/assets/favicon-192.png" type="image/png" sizes="192x192">
@@ -65,12 +70,12 @@
 @font-face{font-family:'Geist Mono';font-style:normal;font-weight:400 500;font-display:swap;src:url(/assets/fonts/geist-mono-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
 @font-face{font-family:'Geist Mono';font-style:normal;font-weight:400 500;font-display:swap;src:url(/assets/fonts/geist-mono-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 </style>
-<link rel="stylesheet" href="assets/system.css">
-<link rel="stylesheet" href="assets/ui/cards.css">
-<link rel="stylesheet" href="assets/motion/motion.css">
-<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
-<link rel="stylesheet" href="assets/layout/layout.css">
-<link rel="stylesheet" href="assets/icons/icon.css">
+<link rel="stylesheet" href="/assets/system.css">
+<link rel="stylesheet" href="/assets/ui/cards.css">
+<link rel="stylesheet" href="/assets/motion/motion.css">
+<link rel="stylesheet" href="/assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="/assets/layout/layout.css">
+<link rel="stylesheet" href="/assets/icons/icon.css">
 <!-- palette night blue and cyan, type geist (start.mjs); the light grade below follows prefers-color-scheme -->
 <style>
 :root {
@@ -94,10 +99,10 @@
   }
 }
 </style>
-<link rel="stylesheet" href="assets/ui/base.css">
-<link rel="stylesheet" href="assets/diagrams/diagram.css">
+<link rel="stylesheet" href="/assets/ui/base.css">
+<link rel="stylesheet" href="/assets/diagrams/diagram.css">
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
-<script src="assets/backgrounds/backgrounds.js"></script>
+<script src="/assets/backgrounds/backgrounds.js"></script>
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
 <!-- page CSS: only what sits inside a visual, the language switch and the project cards -->
 <style>
@@ -118,8 +123,8 @@
   .hero-project__tags { display: flex; flex-wrap: wrap; gap: 6px; }
   .hero-project__tags span { font: 500 12px/1 var(--font-mono); padding: 6px 10px; border-radius: 999px; border: 1px solid color-mix(in oklab, #e6edf5 22%, transparent); color: #e6edf5; }
   .lang-switch { display: inline-flex; gap: 2px; padding: 0; border-radius: 999px; background: var(--surface); }
-  .lang-switch button { min-width: 44px; height: 40px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); font: 500 var(--t-label)/1 var(--font-mono); cursor: pointer; }
-  .lang-switch button[aria-pressed="true"] { background: var(--surface); color: var(--ink); }
+  .lang-switch a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; height: 40px; border-radius: 999px; color: var(--muted); font: 500 var(--t-label)/1 var(--font-mono); text-decoration: none; }
+  .lang-switch a[aria-current="true"] { color: var(--ink); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
   .nav__logo { white-space: nowrap; }
   @media (max-width: 639px) { .nav__name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } }
   .project__head { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); }
@@ -164,8 +169,8 @@
     </nav>
     <div class="nav__actions">
       <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria-label="ui.langLabel">
-        <button type="button" data-lang-btn="en" aria-pressed="true">EN</button>
-        <button type="button" data-lang-btn="es" aria-pressed="false">ES</button>
+        <a href="/" hreflang="en" lang="en" data-lang-link="en" aria-current="true">EN</a>
+        <a href="/es/" hreflang="es" lang="es" data-lang-link="es">ES</a>
       </div>
     </div>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu" data-i18n-aria-label="ui.menu">
@@ -253,7 +258,7 @@
         </div>
         <div class="span-5 start-8">
           <div class="frame frame--photo about__photo">
-            <img class="frame__img" src="assets/me.jpg" width="1080" height="1080" alt="Portrait of Carlos Castanedo Perea" data-i18n-alt="about.photoAlt" loading="lazy" data-source="client" data-subject="Carlos Castanedo Perea">
+            <img class="frame__img" src="/assets/me.jpg" width="1080" height="1080" alt="Portrait of Carlos Castanedo Perea" data-i18n-alt="about.photoAlt" loading="lazy" data-source="client" data-subject="Carlos Castanedo Perea">
           </div>
         </div>
       </div>
@@ -287,9 +292,9 @@
   </div>
 </footer>
 
-<script type="module" src="assets/system.js"></script>
-<script type="module" src="assets/motion/motion.js"></script>
-<script type="module" src="assets/layout/layout.js"></script>
-<script type="module" src="assets/diagrams/mount.js"></script>
+<script type="module" src="/assets/system.js"></script>
+<script type="module" src="/assets/motion/motion.js"></script>
+<script type="module" src="/assets/layout/layout.js"></script>
+<script type="module" src="/assets/diagrams/mount.js"></script>
 </body>
 </html>

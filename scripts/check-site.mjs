@@ -1,6 +1,7 @@
 // Static checks for the site: local references resolve and no unexpected email addresses ship.
 import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { join, extname } from 'node:path';
+import { buildEs } from './build-es.mjs';
 
 const ROOT = process.cwd();
 const ALLOWED_EMAILS = new Set(['carloscastanedo.dev@gmail.com']);
@@ -40,6 +41,13 @@ for (const file of files) {
     const target = join(ROOT, ref.endsWith('/') ? `${ref}index.html` : ref);
     if (!existsSync(target)) errors.push(`${rel}: missing local file for "${ref}"`);
   }
+}
+
+// es/index.html must be exactly what build-es.mjs makes from index.html and the dictionary
+const esPath = join(ROOT, 'es/index.html');
+const expectedEs = buildEs(readFileSync(join(ROOT, 'index.html'), 'utf8'), readFileSync(join(ROOT, 'assets/js/main.js'), 'utf8'));
+if (!existsSync(esPath) || readFileSync(esPath, 'utf8') !== expectedEs) {
+  errors.push('es/index.html is stale: run `node scripts/build-es.mjs` and commit the result');
 }
 
 if (errors.length) {
