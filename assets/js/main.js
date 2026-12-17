@@ -29,7 +29,7 @@
   const DICTIONARY = {
     en: {
       meta: {
-        title: 'Building Contact Centers: open-source tools for contact center teams',
+        title: 'Open-source Genesys Cloud tools | Building Contact Centers',
         description:
           'Two open-source projects by Carlos Castanedo Perea: ccaas-management for Genesys Cloud orgs, and contact-center-skills for AI agents.',
         notFoundTitle: 'Page not found: Building Contact Centers',
@@ -85,7 +85,7 @@
 
     es: {
       meta: {
-        title: 'Building Contact Centers: herramientas open-source para equipos de contact center',
+        title: 'Herramientas open-source para Genesys Cloud | Building Contact Centers',
         description:
           'Dos proyectos open-source de Carlos Castanedo Perea: ccaas-management para organizaciones de Genesys Cloud y contact-center-skills para agentes de IA.',
         notFoundTitle: 'Página no encontrada: Building Contact Centers',
