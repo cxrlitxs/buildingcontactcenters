@@ -296,6 +296,19 @@
         applyLanguage(chosen);
       });
     });
+
+    // In-page links glide to their section. Only clicks animate: keyboard focus and the skip link
+    // stay instant, and so does everything under prefers-reduced-motion.
+    document.addEventListener('click', function (e) {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const link = e.target.closest && e.target.closest('a[href^="#"]');
+      if (!link || link.classList.contains('skip-link')) return;
+      const target = document.getElementById(link.getAttribute('href').slice(1));
+      if (!target || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      history.pushState(null, '', link.getAttribute('href'));
+    });
   }
 
   if (document.readyState === 'loading') {
